@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import dayjs from 'dayjs';
 import { TrackPackage } from '../Tracking'
-import {addToCart} from '../../utils/cart'
+import {addToCart} from '../../../utils/cart'
 
 export function OrdersGrid({ order, loadCart }) {
   return (

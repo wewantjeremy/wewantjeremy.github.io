@@ -1,0 +1,44 @@
+import { render, screen } from '@testing-library/react'
+import {it, expect, vi} from 'vitest'
+import { ProductsGrid } from './ProductsGrid'
+//'it' creates a test
+it('renders all products', () => {
+  const products = [
+    {
+      id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+      image: "images/products/athletic-cotton-socks-6-pairs.jpg",
+      name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
+      rating: {
+        stars: 4.5,
+        count: 87
+      },
+      priceCents: 1090,
+      keywords: ["socks", "sports", "apparel"]
+    },
+    {
+      id: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
+      image: "images/products/intermediate-composite-basketball.jpg",
+      name: "Intermediate Size Basketball",
+      rating: {
+        stars: 4,
+        count: 127
+      },
+      priceCents: 2095,
+      keywords: ["sports", "basketballs"]
+    }
+  ]
+render(//pretend to loadCart to test its functionality
+  //vi is a vitest object, .fn is a function attached to it
+  <ProductsGrid 
+  products={products}
+  loadCart={vi.fn()}
+  /> )
+//expect starts an assertion
+//screen searchs screen
+  expect(screen.getByText('Black and Gray Athletic Cotton Socks - 6 Pairs')).toBeInTheDocument()
+  expect(screen.getByText('Intermediate Size Basketball')).toBeInTheDocument()
+}) 
+
+
+
+

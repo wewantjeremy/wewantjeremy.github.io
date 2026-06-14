@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { formatMoney } from '../../utils/money'
-import { addToCart } from '../../utils/cart'
+import { formatMoney } from '../../../utils/money'
+import { addToCart } from '../../../utils/cart'
 
 export function Product({ product, loadCart }) {
     const [quantity, setQuantity] = useState(1);

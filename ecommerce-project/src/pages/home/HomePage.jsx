@@ -1,9 +1,9 @@
 import axios from 'axios';
-import { Header } from '../../components/Header.jsx';
+import { Header } from '../../../components/Header.jsx';
 import { useEffect } from 'react';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router'
-import { ProductsGrid } from './ProductsGrid'
+import { ProductsGrid } from './ProductsGrid.jsx'
 import './HomePage.css';
 
 export function HomePage({ cart, loadCart }) {
