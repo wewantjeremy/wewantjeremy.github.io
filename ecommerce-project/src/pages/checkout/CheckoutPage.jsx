@@ -26,6 +26,10 @@ export function CheckoutPage({ cart, setCart, loadCart }) {
     useEffect(() => {
     const fetchPaymentSummary = async () => {
         const response = await axios.get('/api/payment-summary')
+        setPaymentSummary(response.data)
+        console.log(
+            'payment'
+        )
     }
     fetchPaymentSummary()
   }, [cart])
@@ -38,7 +42,7 @@ export function CheckoutPage({ cart, setCart, loadCart }) {
                 <div className="page-title"> {cart.length === 0 ? "Your Cart Is Empty" : "Review your order"}</div>
                 <div className="checkout-grid">
                     <OrderSummary cart={cart} setCart={setCart} deliveryOptions={deliveryOptions} loadCart={loadCart}/>
-                    <PaymentSummary cart={cart} loadCart={loadCart} />
+                    <PaymentSummary cart={cart} loadCart={loadCart} paymentSummary={paymentSummary}/>
                 </div >
             </div >
         </>

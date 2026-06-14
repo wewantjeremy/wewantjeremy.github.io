@@ -12,7 +12,8 @@ export function Product({ product, loadCart }) {
 
     }
     return (
-        <div className="product-container">
+        <div className="product-container"
+        data-testid = "product-container">
             <div className="product-image-container">
                 <img className="product-image"
                     data-testid="product-image"
@@ -23,7 +24,8 @@ export function Product({ product, loadCart }) {
                 {product.name}
             </div>
 
-            <div className="product-rating-container">
+            <div className="product-rating-container"
+            >
                 <img className="product-rating-stars"
                     data-testid="product-rating-stars-image"
                     src={`images/ratings/rating-${product.rating.stars * 10}.png`} />
@@ -37,7 +39,7 @@ export function Product({ product, loadCart }) {
             </div>
 
             <div className="product-quantity-container">
-                <select value={quantity} onChange={selectQuantity}>
+                <select value={quantity} onChange={selectQuantity} data-testid="quantity-selector">
                     <option value="1">1</option>
                     <option value="2">2</option>
                     <option value="3">3</option>
